@@ -325,7 +325,7 @@ if (isset($_POST['submit'])) {
                                     <label for="validationTooltip02">Type of Supplier</label>
 
                                     <!-- <input type="text" name="risk" class="form-control"> -->
-                                    <select name="suptype" class="form-control" id="suppliertype" onchange="showDiv()"
+                                    <select name="suptype" class="form-control" id="suppliertype" 
                                         required>
                                         <option value="">Select Please</option>
                                         <option value="Raw Material Supplier">Raw Material Supplier</option>

@@ -1,5 +1,5 @@
 <?php
-include 'connection.php';
+
 $sql1 = mysqli_query($con, "SELECT * FROM `tblrawsupplier` WHERE risk !='Pending' and suptype !='Raw Material Supplier'");
 
 

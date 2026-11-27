@@ -1,7 +1,11 @@
-<?php 
+<?php
 date_default_timezone_set("Europe/London");
 include 'connection.php';
 session_start();
+include 'supcon.php';
+$supcust = 3;
+
+
 
 $psdcust = 32;
 if (!isset($_SESSION['user']) || $_SESSION['user'] == "") {
@@ -783,7 +787,7 @@ $portallink = $_SESSION['portallink'];
 				} elseif ($_GET['id'] == 'microraise') {
 
 					include 'micro/microraise.php';
-				}elseif ($_GET['id'] == 'microsign') {
+				} elseif ($_GET['id'] == 'microsign') {
 
 					include 'micro/microsign.php';
 				}
@@ -1450,19 +1454,19 @@ $portallink = $_SESSION['portallink'];
 
 
 				// ///weight check
-				// else if ($_GET['id'] == "weightcheckadd") {
-				// 	include 'tracemp/weightcheckadd.php';
-				// } else if ($_GET['id'] == 'weightcheck1') {
-				// 	include 'tracemp/weight.php';
-				// } else if ($_GET['id'] == 'weightsign') {
-				// 	include 'tracemp/weightsign.php';
-				// } else if ($_GET['id'] == 'weightpdf') {
-				// 	include 'tracemp/weightpdf.php';
-				// } else if ($_GET['id'] == 'weightcheckadd2') {
-				// 	include 'tracemp/weightcheckadd2.php';
-				// } else if ($_GET['id'] == 'mweight') {
-				// 	include 'tracemp/mweight.php';
-				// }
+				else if ($_GET['id'] == "weightcheckadd") {
+					include 'tracemp/weightcheckadd.php';
+				} else if ($_GET['id'] == 'weightcheck1') {
+					include 'tracemp/weight.php';
+				} else if ($_GET['id'] == 'weightsign') {
+					include 'tracemp/weightsign.php';
+				} else if ($_GET['id'] == 'weightpdf') {
+					include 'tracemp/weightpdf.php';
+				} else if ($_GET['id'] == 'weightcheckadd2') {
+					include 'tracemp/weightcheckadd2.php';
+				} else if ($_GET['id'] == 'mweight') {
+					include 'tracemp/mweight.php';
+				}
 
 
 				// //weightdate
@@ -2458,7 +2462,7 @@ $portallink = $_SESSION['portallink'];
 					include 'stockin/recieved-request.php';
 				} else if ($_GET['id'] == "stock-wastage") {
 					include 'stockin/stock-wastage.php';
-				}else if ($_GET['id'] == "wastage-flow") {
+				} else if ($_GET['id'] == "wastage-flow") {
 					include 'stockin/wastage-flow.php';
 				}
 
@@ -2496,8 +2500,50 @@ $portallink = $_SESSION['portallink'];
 				}
 				//traceability end
 
-
-
+				//document control
+				else if ($_GET['id'] == "documentcontrol") {
+					include 'documentcontrol.php';
+				} else if ($_GET['id'] == "documentcontrol1") {
+					include 'documentcontrol1.php';
+				} else if ($_GET['id'] == "documentcontrol2") {
+					include 'documentcontrol2.php';
+				} else if ($_GET['id'] == "documentcontrol3") {
+					include 'documentcontrol3.php';
+				}
+				// supplier-mgmt -view 
+				else if ($_GET['id'] == "sup-mgmt") {
+					include 'supmgmt/sup-mgmt.php';
+				} else if ($_GET['id'] == "sup-mgmt1") {
+					include 'supmgmt/sup-mgmt1.php';
+				} elseif ($_GET['id'] == 'supplier-details') {
+					include 'supmgmt/supplier-detail.php';
+				} else if ($_GET['id'] == "sup-mgmtview") {
+					include 'supmgmt/sup-mgmtview.php';
+				} else if ($_GET['id'] == 'sup-risk') {
+					include 'supmgmt/sup-risk.php';
+				} else if ($_GET['id'] == 'sup-risk1') {
+					include 'supmgmt/sup-risk1.php';
+				} else if ($_GET['id'] == 'raw-supmgmt') {
+					include 'supmgmt/raw-supmgmt.php';
+				}
+				//rawmgmt
+				elseif ($_GET['id'] == 'raw-mgmt') {
+					include 'supmgmt/raw-mgmt.php';
+				} elseif ($_GET['id'] == 'raw-mgmt1') {
+					include 'supmgmt/raw-mgmt1.php';
+				} elseif ($_GET['id'] == 'raw-mgmtview') {
+					include 'supmgmt/raw-mgmtview.php';
+				} else if ($_GET['id'] == 'raw-specdetail') {
+					include 'supmgmt/raw-specdetail.php';
+				} else if ($_GET['id'] == 'raw-risk') {
+					include 'supmgmt/raw-risk.php';
+				} else if ($_GET['id'] == 'raw-risk1') {
+					include 'supmgmt/raw-risk1.php';
+				} else if ($_GET['id'] == 'raw-vulner') {
+					include 'supmgmt/raw-vulner.php';
+				} else if ($_GET['id'] == 'raw-vulner1') {
+					include 'supmgmt/raw-vulner1.php';
+				}
 
 
 				?>

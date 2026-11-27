@@ -11,27 +11,7 @@
              <div class="card-body">
                  <a href="admin.php?id=1"><button class="btn btn-success" style="float:right; margin-left:15px">Go
                          Back</button></a>
-                 <script>
-                    //  function getsupplier(str) {
-
-                    //      if (str == "") {
-                    //          document.getElementById("product").innerHTML = "";
-                    //          return;
-                    //      }
-                    //      if (window.XMLHttpRequest) {
-                    //          xmlhttp = new XMLHttpRequest();
-                    //      } else {
-                    //          xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
-                    //      }
-                    //      xmlhttp.onreadystatechange = function() {
-                    //          if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
-                    //              document.getElementById("product").innerHTML = xmlhttp.responseText;
-                    //          }
-                    //      }
-                    //      xmlhttp.open("GET", "getproducts.php?q=" + str, true);
-                    //      xmlhttp.send();
-                    //  }
-                 </script>
+                 
 
 
                  <form class="needs-validation" novalidate="novalidate" method="post" action=" "
