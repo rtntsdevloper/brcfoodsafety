@@ -12,7 +12,7 @@
         background: linear-gradient(160deg, #eaf2fb 0%, #f6f8fc 55%, #eef3fa 100%);
         padding: 24px;
         min-height: 100vh;
-        font-family: "Segoe UI", system-ui, sans-serif;
+        
         color: var(--ink);
     }
 
@@ -275,14 +275,12 @@
                         <?php
 
                         $id = $_GET['view'];
-                        $q = "SELECT * FROM `suppliers` where id= $id";
-                        $q1 = mysqli_query($scon, $q);
+                        $q = "select * from tblrawsupplier where supid='$id'";
+                        $q1 = mysqli_query($con, $q);
                         $row = mysqli_fetch_array($q1);
-                        $supid = $row['id'];
+                        $supid = $row['supid'];
 
 
-                        $sqla = mysqli_query($scon, "SELECT * FROM `suppliers1` where supid='$supid' ");
-                        $sqldata = mysqli_fetch_array($sqla);
                         ?>
 
 
@@ -297,7 +295,7 @@
                                 <tr>
 
                                     <th>Supplier Name</th>
-                                    <td><?php echo $row['name']; ?></td>
+                                    <td><?php echo $row['supname']; ?></td>
 
                                 </tr>
                                 <tr>
@@ -313,17 +311,17 @@
                                 </tr>
                                 <tr>
                                     <th>Basis of Approval </th>
-                                    <td><?php if ($sqldata['approval'] == 'BRCGS Certification') {
+                                    <td><?php if ($row['approval'] == 'BRCGS Certification') {
                                             echo "BRCGS Certification or any GFSI Benchmark Certification";
                                         } else {
-                                            echo $sqldata['approval'];
+                                            echo $row['approval'];
                                         };
-                                        if ($sqldata['approval'] == 'BRCGS Certification' && !empty($sqldata['cert'])) { ?>
-                                            <a href="https://supplier.rtnts.com/record/supplier/<?php echo $sqldata['cert']; ?>" target="_blank" class="ml-5 btn btn-primary">View Source</a>
+                                        if ($row['approval'] == 'BRCGS Certification' && !empty($row['cert'])) { ?>
+                                            <a href="https://supplier.rtnts.com/record/supplier/<?php echo $row['cert']; ?>" target="_blank" class="ml-5 btn btn-primary">View Source</a>
                                             <br>
-                                        <?php } elseif ($sqldata['approval'] == 'SSAQ' && !empty($sqldata['cert'])) {
+                                        <?php } elseif ($row['approval'] == 'SSAQ' && !empty($row['cert'])) {
                                         ?>
-                                            <a href="https://supplier.rtnts.com/record/supplier/<?php echo $sqldata['cert']; ?>" target="_blank" class="ml-5 btn btn-primary">View SSAQ</a>
+                                            <a href="https://supplier.rtnts.com/record/supplier/<?php echo $row['cert']; ?>" target="_blank" class="ml-5 btn btn-primary">View SSAQ</a>
                                             <br><br>
 
                                             <?php
@@ -355,13 +353,13 @@
                                 <?php
                                 } ?>
 
-                                <?php if ($sqldata['approval'] == 'BRCGS Certification') {
+                                <?php if ($row['approval'] == 'BRCGS Certification') {
                                 ?>
 
                                     <tr>
                                         <th>Site Code</th>
-                                        <td><?php if (!empty($sqldata['sitecode'])) {
-                                                echo  $sqldata['sitecode'];
+                                        <td><?php if (!empty($row['sitecode'])) {
+                                                echo  $row['sitecode'];
                                             } ?></td>
                                     </tr>
                                 <?php
@@ -384,12 +382,12 @@
                                 </tr>
                                 <tr>
                                     <th>Contact No.</th>
-                                    <td><?php echo  $row['tphone'];  ?></td>
+                                    <td><?php echo  $row['tcontact'];  ?></td>
                                 </tr>
 
                                 <tr>
                                     <th>Email</th>
-                                    <td><?php echo  $row['temail'];  ?></td>
+                                    <td><?php echo  $row['tmail'];  ?></td>
                                 </tr>
 
                                 <tr>
@@ -399,15 +397,15 @@
                                 </tr>
                                 <tr>
                                     <th>Name</th>
-                                    <td><?php echo  $row['cname'];  ?></td>
+                                    <td><?php echo  $row['coname'];  ?></td>
                                 </tr>
 
 
                                 <tr>
                                     <th>Email</th>
-                                    <td><?php echo  $row['cemail'];  ?></td>
+                                    <td><?php echo  $row['comail'];  ?></td>
                                 </tr>
-                                <?php if ($sqldata['approval'] == 'BRCGS Certification') { ?>
+                                <?php if ($row['approval'] == 'BRCGS Certification') { ?>
                                     <tr>
                                         <th colspan="2">
                                             <h3>Certification Details</h3>
@@ -415,66 +413,66 @@
                                     </tr>
                                     <tr>
                                         <th>Site Code</th>
-                                        <td><?php echo  $sqldata['sitecode'];  ?></td>
+                                        <td><?php echo  $row['sitecode'];  ?></td>
 
                                     </tr>
                                     <tr>
                                         <th>Standard</th>
-                                        <td><?php echo  $sqldata['standard'];  ?></td>
+                                        <td><?php echo  $row['dstand'];  ?></td>
 
                                     </tr>
                                     <tr>
                                         <th>Grade</th>
-                                        <td><?php echo   $sqldata['grade'];  ?></td>
+                                        <td><?php echo   $row['dgrade'];  ?></td>
 
                                     </tr>
 
 
                                     <tr>
                                         <th>Category</th>
-                                        <td><?php echo   $sqldata['category'];  ?></td>
+                                        <td><?php echo   $row['dcategory'];  ?></td>
 
                                     </tr>
                                     <tr>
                                         <th>Issue Date</th>
                                         <td>
-                                            <?php if (!empty($sqldata['issuedate'])) {
+                                            <?php if (!empty($row['dissue'])) {
 
-                                                echo date('d-m-Y', strtotime($sqldata['issuedate']));
+                                                echo date('d-m-Y', strtotime($row['dissue']));
                                             }  ?>
 
 
                                     </tr>
                                     <tr>
                                         <th>Expiry Date</th>
-                                        <td><?php if (!empty($sqldata['expdate'])) {
-                                                echo date('d-m-Y', strtotime($sqldata['expdate']));
+                                        <td><?php if (!empty($row['dexpire'])) {
+                                                echo date('d-m-Y', strtotime($row['dexpire']));
                                             } ?></td>
 
                                     </tr>
                                     <tr>
                                         <th>Scope</th>
-                                        <td><?php echo   $sqldata['scope'];  ?></td>
+                                        <td><?php echo   $row['dscope'];  ?></td>
 
                                     </tr>
                                     <tr>
                                         <th>Certification Body</th>
-                                        <td><?php echo   $sqldata['dbody'];  ?></td>
+                                        <td><?php echo   $row['body'];  ?></td>
 
                                     </tr>
                                     <tr>
                                         <th>Additional Module</th>
-                                        <td><?php echo   $sqldata['admodule'];  ?></td>
+                                        <td><?php echo   $row['dmod'];  ?></td>
 
                                     </tr>
                                     <tr>
                                         <th>Audit Programme</th>
-                                        <td><?php echo   $sqldata['aprogramme'];  ?></td>
+                                        <td><?php echo   $row['dpro'];  ?></td>
 
                                     </tr>
                                     <tr>
                                         <th>Exclusion</th>
-                                        <td><?php echo   $sqldata['exclusion'];  ?></td>
+                                        <td><?php echo   $row['dex'];  ?></td>
 
                                     </tr>
 
@@ -504,7 +502,7 @@
 
                                     <tr>
                                         <th><?php echo $pack; ?> Provided </th>
-                                        <td><?php echo $sqldata['provide']; ?></td>
+                                        <td><?php echo $row['provide']; ?></td>
                                     </tr>
 
                                     <tr>

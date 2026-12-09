@@ -147,13 +147,13 @@
               <tbody>
 
                 <?php
-                $riskdet = mysqli_query($scon, "SELECT DISTINCT r.id,r.pname, r.category, s.name AS supplier_name ,a.id as riskid ,a.completedon,a.score as ovscore
+                $riskdet = mysqli_query($scon, "SELECT DISTINCT r.id,r.supid, r.pname, r.category ,a.id as riskid ,a.completedon,a.score as ovscore
                         FROM rawmaterial AS r
-                        JOIN suppliers AS s ON s.id = r.supid
+                        JOIN assign_rawm AS s ON s.rawmaterial = r.id
                         JOIN `raw-assesment` AS a
                             ON a.pid = r.id
                             AND a.cstatus = 'done'
-                            AND a.type = 'Vulner'
+                            AND a.type = 'Vulner' and s.client ='$supcust'
                         ORDER BY r.pname ASC;");
                 $rt = 0;
 
@@ -176,13 +176,19 @@
                 foreach ($riskdet as $riskview) {
                   $rt++;
                   $aid = $riskview['riskid'];
+                  $pid = $riskview['id'];
+                  $supnid = $riskview['supid'];
                   $allsum = 0;
+
+                  $supm = mysqli_query($scon, "SELECT name FROM `suppliers` WHERE id = '$supnid'");
+                  $supm1 = mysqli_fetch_array($supm);
+                  $supname = $supm1['name'];
                 ?>
 
                   <tr data-level="high">
                     <td><?= $rt ?></td>
                     <td><?= $riskview['pname'] ?>powder</strong></td>
-                    <td> <?= $riskview['supplier_name'] ?></td>
+                    <td> <?= $supname  ?></td>
                     <td><?= $riskview['category'] ?></td>
                     <?php
                     $subrisk  = mysqli_query($scon, "SELECT ans,ansoption FROM `raw-assesment1` WHERE main ='$aid'");

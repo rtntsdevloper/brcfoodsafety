@@ -138,7 +138,7 @@
                             </thead>
                             <tbody>
                                 <?php
-                                $sql = mysqli_query($scon, "SELECT r.* FROM assign_supplier AS s JOIN rawmaterial AS r ON r.id = s.rawmaterial WHERE s.client = '$supcust' and s.status ='Active' ");
+                                $sql = mysqli_query($con, "SELECT * from tblrawmaterial  WHERE status ='Active'");
 
 
 

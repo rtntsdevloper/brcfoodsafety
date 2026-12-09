@@ -71,7 +71,7 @@
         <!-- Text Header -->
         <div class="mb-3">
             <div class="filter-title">Supplier Risk Assessment</div>
-            
+
         </div>
 
         <!-- Button Group -->
@@ -100,8 +100,9 @@
             <div class="card-body">
                 <div class="row">
 
-                  <div class="col-md-8">
-                    <h3>Raw Material / Primary packaging suppliers</h3></div>
+                    <div class="col-md-8">
+                        <h3>Raw Material / Primary packaging suppliers</h3>
+                    </div>
                     <div class="col-md-4">
                         <a href="admin.php?id=sup-mgmt"><button class="btn btn-success" style=" margin-left:15px;float:right;">Go
                                 Back</button></a>
@@ -110,7 +111,7 @@
                     <div class="col-md-12">
 
                         <p>
-                            <strong>Rules:  7-11 = Low | 12-16 = Medium | 17-21 = High .</strong>
+                            <strong>Rules: 7-11 = Low | 12-16 = Medium | 17-21 = High .</strong>
 
                         </p>
                     </div>
@@ -143,6 +144,7 @@
 
                                     <th scope="col">Total</th>
                                     <th scope="col">Risk level</th>
+                                    <th scope="col">View</th>
 
 
                                 </tr>
@@ -151,6 +153,7 @@
 
 
                                 <?php
+
 
                                 $qux = mysqli_query($scon, "SELECT s1.* FROM assign_supplier AS s JOIN suppliers AS s1 ON s1.id = s.supid WHERE s.client = '$supcust' and s1.riskstatus ='Done' and s1.suptype in ('Raw Material supplier','Primary packaging supplier') and s.status ='Active' group by s.supid");
                                 $ix = 0;
@@ -216,7 +219,7 @@
                                         ?>
                                         <td style="background-color: <?= $pillc ?>;color:#e9ecef;"><?= $riskd['risk'] ?></td>
 
-
+                                        <td><a href="admin.php?id=sup-riskview&sid=<?= $riskd['id'] ?>&sp=rm" class="btn btn-outline-primary">View</a></td>
                                     </tr>
 
                                 <?php

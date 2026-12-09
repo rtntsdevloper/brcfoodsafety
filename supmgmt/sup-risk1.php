@@ -144,6 +144,7 @@
 
                                     <th scope="col">Total</th>
                                     <th scope="col">Risk level</th>
+                                    <th scope="col">View</th>
 
 
                                 </tr>
@@ -152,80 +153,81 @@
 
 
                                 <?php
-                             
 
-                                    $qux = mysqli_query($scon, "SELECT s1.* FROM assign_supplier AS s JOIN suppliers AS s1 ON s1.id = s.supid WHERE s.client = '$supcust' and s1.riskstatus ='Done' and s.status ='Active' and s1.suptype in ('Service supplier','Secondary packaging supplier') group by s.supid");
-                                    $ix = 0;
-                                    foreach ($qux as $riskd) {
-                                        $ix++;
+
+                                $qux = mysqli_query($scon, "SELECT s1.* FROM assign_supplier AS s JOIN suppliers AS s1 ON s1.id = s.supid WHERE s.client = '$supcust' and s1.riskstatus ='Done' and s.status ='Active' and s1.suptype in ('Service supplier','Secondary packaging supplier') group by s.supid");
+                                $ix = 0;
+                                foreach ($qux as $riskd) {
+                                    $ix++;
 
                                 ?>
-                                        <tr data-level="pending">
-                                            <td><?= $ix ?></td>
-                                            <td>
+                                    <tr data-level="pending">
+                                        <td><?= $ix ?></td>
+                                        <td>
 
-                                                <strong><?= $riskd['name'] ?></strong>
+                                            <strong><?= $riskd['name'] ?></strong>
 
-                                            </td>
-                                            <td><?= $riskd['suptype'] ?></td>
+                                        </td>
+                                        <td><?= $riskd['suptype'] ?></td>
 
-                                            <?php
-                                            $riskans = explode(';', $riskd['riskans']);
-                                            foreach ($riskans as $riska) {
-                                                if ($riska == '1') {
-                                                    $pills = '#D1FAE5';
-                                                    $pilld = 'Low';
-                                                } elseif ($riska == '2') {
-                                                    $pills = '#FEF3C7';
-                                                    $pilld = 'Medium';
-                                                } elseif ($riska == '3') {
-                                                    $pills = '#FEE2E2';
-                                                    $pilld = 'High';
-                                                }
-
-
-                                            ?>
-                                                <td style="background-color: <?= $pills ?>;color:black;"><?= $pilld ?></td>
-                                            <?php
+                                        <?php
+                                        $riskans = explode(';', $riskd['riskans']);
+                                        foreach ($riskans as $riska) {
+                                            if ($riska == '1') {
+                                                $pills = '#D1FAE5';
+                                                $pilld = 'Low';
+                                            } elseif ($riska == '2') {
+                                                $pills = '#FEF3C7';
+                                                $pilld = 'Medium';
+                                            } elseif ($riska == '3') {
+                                                $pills = '#FEE2E2';
+                                                $pilld = 'High';
                                             }
 
 
+                                        ?>
+                                            <td style="background-color: <?= $pills ?>;color:black;"><?= $pilld ?></td>
+                                        <?php
+                                        }
 
 
-                                            if ($riskd['riskscore'] >= '4' && $riskd['riskscore'] <= '6') {
-                                                $pilx = '#22C55E';
-                                            } elseif ($riskd['riskscore'] >= '7' && $riskd['riskscore'] <= '9') {
-                                                $pilx = '#F59E0B';
-                                            } elseif ($riskd['riskscore'] >= '10') {
-                                                $pilx = '#EF4444';
-                                            }
 
 
-                                            ?>
+                                        if ($riskd['riskscore'] >= '4' && $riskd['riskscore'] <= '6') {
+                                            $pilx = '#22C55E';
+                                        } elseif ($riskd['riskscore'] >= '7' && $riskd['riskscore'] <= '9') {
+                                            $pilx = '#F59E0B';
+                                        } elseif ($riskd['riskscore'] >= '10') {
+                                            $pilx = '#EF4444';
+                                        }
 
 
-                                            <td style="background-color: <?= $pilx ?>;color:#e9ecef;"><?= $riskd['riskscore'] ?></td>
-
-                                            <?php
-
-                                            if ($riskd['risk'] == 'Low') {
-                                                $pillc = '#22C55E';
-                                            } elseif ($riskd['risk'] == 'Medium') {
-                                                $pillc = '#F59E0B';
-                                            } elseif ($riskd['risk'] == 'High') {
-                                                $pillc = '#EF4444';
-                                            }
+                                        ?>
 
 
-                                            ?>
-                                            <td style="background-color: <?= $pillc ?>;color:#e9ecef;"><?= $riskd['risk'] ?></td>
+                                        <td style="background-color: <?= $pilx ?>;color:#e9ecef;"><?= $riskd['riskscore'] ?></td>
+
+                                        <?php
+
+                                        if ($riskd['risk'] == 'Low') {
+                                            $pillc = '#22C55E';
+                                        } elseif ($riskd['risk'] == 'Medium') {
+                                            $pillc = '#F59E0B';
+                                        } elseif ($riskd['risk'] == 'High') {
+                                            $pillc = '#EF4444';
+                                        }
 
 
-                                        </tr>
+                                        ?>
+                                        <td style="background-color: <?= $pillc ?>;color:#e9ecef;"><?= $riskd['risk'] ?></td>
+
+                                        <td ><a href="admin.php?id=sup-riskview&sid=<?= $riskd['id'] ?>&sp=sm" class="btn btn-outline-primary">View</a></td>
+                                      
+                                    </tr>
 
                                 <?php
-                                    }
-                               
+                                }
+
                                 ?>
 
 

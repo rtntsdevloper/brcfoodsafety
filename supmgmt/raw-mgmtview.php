@@ -288,8 +288,8 @@
                     <div class="row mt-5">
                         <?php
                         $id = $_GET['view'];
-                        $q = "SELECT * FROM `rawmaterial` where id= $id";
-                        $q1 = mysqli_query($scon, $q);
+                        $q = "SELECT * FROM `tblrawmaterial` where id= $id";
+                        $q1 = mysqli_query($con, $q);
                         $row = mysqli_fetch_array($q1);
                         ?>
 

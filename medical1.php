@@ -224,6 +224,8 @@ $pdf->Output("upl1/".$date."-".$name.".pdf","F");
 else
 {
 	}
+
+  
 	
 	
  ?>

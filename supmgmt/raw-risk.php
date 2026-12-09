@@ -83,9 +83,9 @@
         <!-- Button Group -->
         <div class="d-flex flex-wrap align-items-center">
 
-           
+
             <a href="admin.php?id=raw-risk" class="btn filter-btn btn-active">
-               Risk Assessment
+                Risk Assessment
             </a>
             <a href="admin.php?id=raw-vulner" class="btn filter-btn btn-inactive">
                 Vulnerbility Assessment
@@ -147,13 +147,13 @@
                             <tbody>
 
                                 <?php
-                                $riskdet = mysqli_query($scon, "SELECT DISTINCT r.id, r.pname, r.category, s.name AS supplier_name ,a.id as riskid ,a.completedon,a.score as ovscore
+                                $riskdet = mysqli_query($scon, "SELECT DISTINCT r.id,r.supid, r.pname, r.category ,a.id as riskid ,a.completedon,a.score as ovscore
                         FROM rawmaterial AS r
-                        JOIN suppliers AS s ON s.id = r.supid
+                        JOIN assign_rawm AS s ON s.rawmaterial = r.id
                         JOIN `raw-assesment` AS a
                             ON a.pid = r.id
                             AND a.cstatus = 'done'
-                            AND a.type = 'Risk'
+                            AND a.type = 'Risk' and s.client ='$supcust'
                         ORDER BY r.pname ASC;");
                                 $rt = 0;
 
@@ -162,19 +162,25 @@
                                     $rt++;
                                     $aid = $riskview['riskid'];
                                     $pid = $riskview['id'];
+                                    $supnid = $riskview['supid'];
+
+                                    $supm = mysqli_query($scon, "SELECT name FROM `suppliers` WHERE id = '$supnid'");
+                                    $supm1 = mysqli_fetch_array($supm);
+                                    $supname = $supm1['name'];
 
                                     $mnv = mysqli_query($scon, "SELECT r.score,r1.id FROM `raw-assesment` as r join `raw-assesment1` as r1 on r.id = r1.main WHERE r.pid = '$pid'AND r.status = 'Active'AND r.type = 'Vulner'
-                                ORDER BY id DESC;");
+                                    ORDER BY id DESC;");
                                     $mnv1 = mysqli_fetch_array($mnv);
 
                                     $mnvid = $mnv1['id'];
                                     $mnvscore = $mnv1['score'];
+
                                 ?>
 
                                     <tr data-level="high">
                                         <td><?= $rt ?></td>
                                         <td><?= $riskview['pname'] ?>powder</strong></td>
-                                        <td> <?= $riskview['supplier_name'] ?></td>
+                                        <td> <?= $supname ?></td>
                                         <td><?= $riskview['category'] ?></td>
                                         <?php
                                         $totalscore = 0;

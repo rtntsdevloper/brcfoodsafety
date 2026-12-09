@@ -1,8 +1,8 @@
 <?php
-$hostname = "www.rtnts.com";
-$username = "rtntsco1_rtntssupplier";
-$password = 'R[gbf=XO6Y%0)Fr4';
-$dbname = "rtntsco1_rtntssupplier";
+$hostname = "localhost";
+$username = "root";
+$password = '';
+$dbname = "supplier";
 
 try {
     $scon = mysqli_connect($hostname, $username, $password, $dbname);

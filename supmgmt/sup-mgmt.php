@@ -148,25 +148,19 @@
                                 <?php
 
 
-                                $sql = mysqli_query($scon, "SELECT s1.*
-                                    FROM assign_supplier AS s
-                                    JOIN suppliers AS s1 ON s1.id = s.supid
-                                    WHERE s.client = '$supcust' and s.status ='Active' group by s.supid;");
+                                $sql = mysqli_query($con, "select * from tblrawsupplier where status='Active'");
                                 $i = 0;
                                 while ($row = mysqli_fetch_array($sql)) {
                                     $i++;
 
-                                    $id = $row['id'];
 
-                                    $sqla = mysqli_query($scon, "select * from suppliers1 where supid='$id'");
-                                    $sqldata = mysqli_fetch_array($sqla);
 
 
 
                                 ?>
                                     <tr>
                                         <td><?php echo $i; ?></td>
-                                        <td><?php echo $row['name'] ?></td>
+                                        <td><?php echo $row['supname'] ?></td>
                                         <td><?php
                                             if ($row['category'] == 'Manufacturar') {
                                                 echo "Manufacturer";
@@ -178,25 +172,30 @@
                                         <td><?php echo $row['address'] ?> </td>
                                         <td><?php
 
-                                            if ($sqldata['approval'] == 'BRCGS Certification') {
+                                            if ($row['approval'] == 'BRCGS Certification') {
                                                 echo "BRCGS Certification or any GFSI Benchmark Certificationi";
                                                 if (isset($sqldata['expdate']) && $sqldata['expdate'] != '0000-00-00') {
-                                                    if ($sqldata['expdate'] > date('Y-m-d')) {
-                                                        $ccl = 'text-success';
-                                                        $at = "Expiring on";
-                                                    } else {
-                                                        $ccl = 'text-danger';
-                                                        $at = "Expired On";
-                                                    }
-                                            ?>
-                                                    <br>
-                                                    <span class="<?php echo $ccl ?>"><?php echo $at ?> : <?php echo $sqldata['expdate'] ?></span>
-                                            <?php
                                                 }
                                             } else {
-                                                echo $sqldata['approval'];
+                                                echo $row['approval'];
                                             }
 
+                                            if(!empty($row['dexpire']) || $row['expire'] !="0000-00-00"){
+                                               
+                                            if ($row['dexpire'] > date('Y-m-d')) {
+                                                $ccl = 'text-success';
+                                                $at = "Expiring on";
+                                            } else {
+                                                $ccl = 'text-danger';
+                                                $at = "Expired On";
+                                            }
+                                            ?>
+                                            <br>
+                                            <span class="<?php echo $ccl ?>"><?php echo $at ?> : <?php echo $row['dexpire'] ?></span>
+                                          
+
+                                                <?php
+                                            }
                                             ?>
                                         </td>
 
@@ -222,7 +221,7 @@
 
                                         </td>
 
-                                        <td> <a href="admin?id=sup-mgmtview&view=<?php echo $row['id'] ?>"><button
+                                        <td> <a href="admin?id=sup-mgmtview&view=<?php echo $row['supid'] ?>"><button
                                                     class="btn btn-success">view</button></a></td>
 
 

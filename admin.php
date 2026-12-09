@@ -2,8 +2,8 @@
 date_default_timezone_set("Europe/London");
 include 'connection.php';
 session_start();
-include 'supcon.php';
-$supcust = 3;
+include 'consup.php';
+$supcust = 2;
 
 
 
@@ -2523,6 +2523,8 @@ $portallink = $_SESSION['portallink'];
 					include 'supmgmt/sup-risk.php';
 				} else if ($_GET['id'] == 'sup-risk1') {
 					include 'supmgmt/sup-risk1.php';
+				} else if ($_GET['id'] == 'sup-riskview') {
+					include 'supmgmt/sup-riskview.php';
 				} else if ($_GET['id'] == 'raw-supmgmt') {
 					include 'supmgmt/raw-supmgmt.php';
 				}
@@ -2544,6 +2546,25 @@ $portallink = $_SESSION['portallink'];
 				} else if ($_GET['id'] == 'raw-vulner1') {
 					include 'supmgmt/raw-vulner1.php';
 				}
+
+				// mixing_log
+				else if ($_GET['id'] == 'mix_productadd') {
+					include 'mixlog/mix_productadd.php';
+				}else if ($_GET['id'] == 'mix_productedit') {
+					include 'mixlog/mix_productedit.php';
+				}else if ($_GET['id'] == 'mix_product') {
+					include 'mixlog/mix_product.php';
+				}
+				else if ($_GET['id'] == 'mix_log') {
+					include 'mixlog/mix_log.php';
+				}
+				else if ($_GET['id'] == 'mix_logadd') {
+					include 'mixlog/mix_logadd.php';
+				}else if ($_GET['id'] == 'mix_logadd1') {
+					include 'mixlog/mix_logadd1.php';
+				}
+
+				
 
 
 				?>
