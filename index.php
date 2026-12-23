@@ -38,7 +38,7 @@ if (isset($_SERVER['HTTP_COOKIE'])) {
     <link href="dist-assets/css/themes/lite-purple.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js" type="text/javascript"></script>
-   
+
 
     <style>
         @media (min-width: 300px) {
@@ -107,7 +107,7 @@ if (isset($_SERVER['HTTP_COOKIE'])) {
                     <div class="p-4">
                         <div class=" text-center "><img src="images/1.png" alt="" height="48"></div>
 
-                        <form action="usercheck" name="form1" method="post" id="loginform" >
+                        <form action="usercheck" name="form1" method="post" id="loginform">
                             <div class="fake-fields">
                                 <input type="text" name="fake_username">
                                 <input type="password" name="fake_password">
@@ -120,6 +120,13 @@ if (isset($_SERVER['HTTP_COOKIE'])) {
                             <div class="form-group">
                                 <label for="password">Password</label>
                                 <input class="form-control form-control-rounded" id="password" name="pwd" type="password" autocomplete="current-password" onKeyUp="RemoveSavedPassword()" readonly onclick="this.removeAttribute('readOnly');">
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox checkbox-primary">
+                                    <input type="checkbox" name="remember" id="remember" value="keep">
+                                    <span>Keep me signed in</span>
+                                    <span class="checkmark"></span>
+                                </label>
                             </div>
                             <button class="btn btn-rounded btn-primary btn-block mt-2">Sign In</button>
                         </form>
@@ -142,5 +149,3 @@ if (isset($_SERVER['HTTP_COOKIE'])) {
         </div>
     </div>
 </div>
-
-

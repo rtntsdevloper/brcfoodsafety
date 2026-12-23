@@ -1,3 +1,15 @@
+<?php
+
+$cdate = date("Y-m-d");
+
+$cquer = mysqli_query($con, "SELECT prodid FROM `mixlog` WHERE date ='$cdate'");
+$cqarr = [];
+foreach ($cquer as $cdata) {
+    $cqarr[] = $cdata['prodid'];
+}
+
+?>
+
 <style>
     .product-card {
         border: 0;
@@ -82,13 +94,13 @@
                     <small class="text-white-50" style="font-size:15px;">Choose a product, then set the date and start time</small>
                 </div>
                 <div class="col-md-4 text-right">
-                    <a href="#" class="btn btn-success btn-sm"><i class="fa fa-arrow-left mr-1"></i> Go Back</a>
+                    <a href="admin.php?id=mix_log" class="btn btn-success btn-sm"><i class="fa fa-arrow-left mr-1"></i> Go Back</a>
                 </div>
             </div>
         </div>
 
         <div class="card-body p-4">
-            <form>
+            <form method="post">
 
                 <h6 class="step-title">1. Select Product <span class="text-danger">*</span></h6>
                 <div class="section-box">
@@ -96,12 +108,17 @@
                         <label class="field-label">Product</label>
                         <div class="input-group">
                             <div class="input-group-prepend"><span class="input-group-text"><i class="fa fa-cube"></i></span></div>
-                            <select name="product_id" id="productSelect" class="form-control" required>
+                            <select name="product" id="productSelect" class="form-control" required>
                                 <option value="">-- Select Product [ Product Code ] --</option>
                                 <!-- one option per mixlg_product record -->
                                 <?php
                                 $prodid = mysqli_query($con, "SELECT `id`, `pname`, `pcode` FROM `mixlg_product` order by pname desc");
                                 foreach ($prodid as $prodata) {
+                                    $prodnid = $prodata['id'];
+
+                                    if(in_array($prodnid,$cqarr)){
+                                        continue;
+                                    }
                                 ?>
                                     <option value="<?= $prodata['id'] ?>"><?= $prodata['pname'] ?> [<?= $prodata['pcode'] ?>]</option>
                                 <?php
@@ -126,14 +143,14 @@
                             <label class="field-label">Date <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <div class="input-group-prepend"><span class="input-group-text"><i class="fa fa-calendar"></i></span></div>
-                                <input type="date" name="mix_date" class="form-control" required>
+                                <input type="date" name="sdate" class="form-control" value="<?= date('Y-m-d') ?>" readonly>
                             </div>
                         </div>
                         <div class="form-group col-md-6">
                             <label class="field-label">Time <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <div class="input-group-prepend"><span class="input-group-text"><i class="fa fa-clock-o"></i></span></div>
-                                <input type="time" name="start_time" class="form-control" required>
+                                <input type="time" name="stime" class="form-control" value="<?= date('H:i:s') ?>" required>
                             </div>
                         </div>
                     </div>
@@ -166,3 +183,27 @@
         </div>
     </div>
 </div>
+
+
+<?php
+if (isset($_POST['sbmt'])) {
+    $product = $_POST['product'];
+    $stime = $_POST['stime'];
+    $sdate = $_POST['sdate'];
+    $mixer_name = $_POST['mixer_name'];
+    $mix_number = $_POST['mix_number'];
+    $mixlog_date = $sdate . ' ' . $stime;
+    $unqd = 'Mix' . date('dmY') . '-' . $product;
+
+    $q = mysqli_query($con, "INSERT INTO `mixlog`(`prodid`, `stime`, `date`, `mixername`, `mixerno`, `addby`, `add_on`,`batch`) VALUES('$product','$stime','$sdate','$mixer_name','$mix_number','$user','$mixlog_date','$unqd')");
+
+    if ($q) {
+        echo "<script> window.location.href='admin.php?id=mix_logadd1&batch=" . $unqd . "';</script>";
+    } else {
+        echo "<script>alert('Record Not Added'); window.location.href='mix_logadd.php';</script>";
+    }
+}
+
+
+
+?>

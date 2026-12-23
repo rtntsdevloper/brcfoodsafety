@@ -50,8 +50,6 @@
                                     foreach ($q1 as $data) {
                                         $i++;
 
-
-
                                     ?>
                                         <tr>
                                             <td><?php echo $i; ?></td>

@@ -102,7 +102,7 @@ require_once('PHPMailer/class.phpmailer.php');
 	  <td height="30" colspan="2"  style="background-color:#84C1F1;border-bottom:1px solid #016ABC;font-family:Candara;color:bleue"><a href="'.$portallink.'internalauditnc.php/?sno='.$sno.'">Click Here</a></td>
   </tr>
 
-   
+
     
   </table>
    </CENTER></BODY>

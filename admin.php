@@ -2550,22 +2550,74 @@ $portallink = $_SESSION['portallink'];
 				// mixing_log
 				else if ($_GET['id'] == 'mix_productadd') {
 					include 'mixlog/mix_productadd.php';
-				}else if ($_GET['id'] == 'mix_productedit') {
+				} else if ($_GET['id'] == 'mix_productedit') {
 					include 'mixlog/mix_productedit.php';
-				}else if ($_GET['id'] == 'mix_product') {
+				} else if ($_GET['id'] == 'mix_product') {
 					include 'mixlog/mix_product.php';
-				}
-				else if ($_GET['id'] == 'mix_log') {
+				} else if ($_GET['id'] == 'mix_log') {
 					include 'mixlog/mix_log.php';
-				}
-				else if ($_GET['id'] == 'mix_logadd') {
+				} else if ($_GET['id'] == 'mix_logadd') {
 					include 'mixlog/mix_logadd.php';
-				}else if ($_GET['id'] == 'mix_logadd1') {
+				} else if ($_GET['id'] == 'mix_logadd1') {
 					include 'mixlog/mix_logadd1.php';
+				} else if ($_GET['id'] == 'mix_logadd2') {
+					include 'mixlog/mix_logadd2.php';
+				} else if ($_GET['id'] == 'mix_logsub') {
+					include 'mixlog/mix_logsub.php';
+				} else if ($_GET['id'] == 'mix_logsub1') {
+					include 'mixlog/mix_logsub1.php';
+				} else if ($_GET['id'] == 'mix_logview') {
+					include 'mixlog/mix_logview.php';
+				} else if ($_GET['id'] == 'mix_logview1') {
+					include 'mixlog/mix_logview1.php';
+				} else if ($_GET['id'] == 'mix_logend') {
+					include 'mixlog/mix_logend.php';
+				} else if ($_GET['id'] == 'recoveryview') {
+					include 'recoveryview.php';
+				} else if ($_GET['id'] == 'recoveryadd') {
+					include 'recoveryadd.php';
+				} else if ($_GET['id'] == 'newrecord') {
+					include 'newrecipe/newrecord.php';
 				}
 
-				
 
+				//sufan recipe
+
+
+				else if ($_GET['id'] == 'newrecord') {
+					include 'newrecipe/newrecord.php';
+				} else if ($_GET['id'] == 'newmarination') {
+					include 'newrecipe/newmarination.php';
+				} else if ($_GET['id'] == 'newpacking') {
+					include 'newrecipe/newpacking.php';
+				} else if ($_GET['id'] == 'newpacking1') {
+					include 'newrecipe/newpacking1.php';
+				} else if ($_GET['id'] == 'addnewmarination') {
+					include 'newrecipe/addnewmarination.php';
+				} else if ($_GET['id'] == 'addnewmarination1') {
+					include 'newrecipe/addnewmarination1.php';
+				} else if ($_GET['id'] == 'addnewmarinationn1') {
+					include 'newrecipe/addnewmarinationn1.php';
+				} else if ($_GET['id'] == 'viewnewmarination') {
+					include 'newrecipe/viewnewmarination.php';
+				}
+				//dough weight check start
+
+				else if ($_GET['id'] == 'dough') {
+					include 'newrecipe/dough.php';
+				} else if ($_GET['id'] == 'doughdate') {
+					include 'newrecipe/doughdate.php';
+				} else if ($_GET['id'] == 'adddough') {
+					include 'newrecipe/adddough.php';
+				} else if ($_GET['id'] == 'doughpdf') {
+					include 'newrecipe/doughpdf.php';
+				} elseif ($_GET['id'] == 'doughsign') {
+					include 'newrecipe/doughsign.php';
+				} elseif ($_GET['id'] == 'dough1') {
+					include 'newrecipe/dough1.php';
+				} elseif ($_GET['id'] == 'doughsign1') {
+					include 'newrecipe/doughsign1.php';
+				}
 
 				?>
 

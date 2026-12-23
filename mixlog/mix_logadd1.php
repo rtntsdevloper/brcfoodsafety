@@ -111,7 +111,18 @@
         font-size: 13px;
     }
 </style>
+<?php
+$batch = $_GET['batch'];
 
+$batchquery = mysqli_query($con, "SELECT m.id,m.stime,m.date,mx.pname,m.prodid,mx.pcode FROM `mixlog` as m  join mixlg_product as mx on  mx.id = m.prodid   WHERE m.batch='$batch'");
+$batchq = mysqli_fetch_array($batchquery);
+
+$prodid = $batchq['prodid'];
+$batchid = $batchq['id'];
+$batchdate =  $batchq['date'];
+$batchstime =  $batchq['stime'];
+
+?>
 <div class="container-fluid py-4">
     <div class="card product-card shadow">
         <div class="card-header">
@@ -127,24 +138,14 @@
         <div class="card-body">
 
             <div class="info-strip mb-3">
-                <strong>Product:</strong> Oat Milk Jelly Recipe (MOC4999) &nbsp;|&nbsp;
-                <strong>Date:</strong> 04-12-2026 &nbsp;|&nbsp;
-                <strong>Start Time:</strong> 09:30
+                <strong>Product:</strong> <?= $batchq['pname'] ?> (<?= $batchq['pcode'] ?>) &nbsp;|&nbsp;
+                <strong>Date:</strong> <?= date('d-m-Y', strtotime($batchdate)) ?> &nbsp;|&nbsp;
+                <strong>Start Time:</strong> <?= $batchstime ?>
             </div>
 
-            <form>
+            <form method="Post">
 
-                <div class="question-box">
-                    <div class="q-text"><i class="fa fa-question-circle mr-1"></i> Is there any change in raw material from the previous batch?</div>
-                    <div class="custom-control custom-radio custom-control-inline">
-                        <input type="radio" id="chgYes" name="raw_change" value="yes" class="custom-control-input" required>
-                        <label class="custom-control-label" for="chgYes">Yes</label>
-                    </div>
-                    <div class="custom-control custom-radio custom-control-inline">
-                        <input type="radio" id="chgNo" name="raw_change" value="no" class="custom-control-input">
-                        <label class="custom-control-label" for="chgNo">No</label>
-                    </div>
-                </div>
+
 
                 <div class="table-responsive">
                     <table class="table table-bordered ing-table">
@@ -158,85 +159,100 @@
                         </thead>
                         <tbody>
                             <!-- one row per mixlg_product1 record -->
-                            <tr>
-                                <td>1</td>
-                                <td>Oat Milk 6x1L</td>
-                                <td>2738</td>
-                                <td><input type="text" name="batch[]" class="form-control" placeholder="Enter batch"></td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>Sucranna Golden Caster Cane Sugar</td>
-                                <td>1071</td>
-                                <td><input type="text" name="batch[]" class="form-control" placeholder="Enter batch"></td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>Glutinous Rice Flour Sweet</td>
-                                <td>1190</td>
-                                <td><input type="text" name="batch[]" class="form-control" placeholder="Enter batch"></td>
-                            </tr>
+
+                            <?php
+
+                            $prod = mysqli_query($con, "SELECT ingredient,id,quantity FROM `mixlg_product1` WHERE prodid ='$prodid'");
+                            $sno = 0;
+                            foreach ($prod as $proddata) {
+                                $sno++;
+                            ?>
+                                <tr>
+                                    <td><?= $sno ?> <input type="hidden" name="ingid[]" value="<?= $proddata['id'] ?>"></td>
+                                    <td><?= $proddata['ingredient'] ?> <input type="hidden" name="ing[]" value="<?= $proddata['ingredient'] ?>"></td>
+                                    <td> <?= $proddata['quantity'] ?>g <input type="hidden" name="qty[]" value="<?= $proddata['quantity'] ?>"></td>
+                                    <td><input type="text" name="batch[]" class="form-control" placeholder="Enter batch"></td>
+                                </tr>
+
+                            <?php
+                            }
+
+
+                            ?>
+
+
                         </tbody>
                     </table>
 
-                    <!-- added rows appear here, below the ingredients -->
-                    <div id="extraRows"></div>
+
+                </div>
+                <div class="question-box mt-3">
+                    <div class="q-text"><i class="fa fa-question-circle mr-1"></i>Have any additional raw materials been used in this batch?</div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="chgYes" name="raw_change" value="yes" class="custom-control-input" onchange="chng(this.value)" required>
+                        <label class="custom-control-label" for="chgYes">Yes</label>
+                    </div>
+                    <div class="custom-control custom-radio custom-control-inline">
+                        <input type="radio" id="chgNo" name="raw_change" value="no" class="custom-control-input" required>
+                        <label class="custom-control-label" for="chgNo">No</label>
+                    </div>
                 </div>
 
-                <div id="changeBox" style="display:none;">
-                    <button type="button" id="addExtra" class="btn btn-outline-primary btn-sm my-3">
-                        <i class="fa fa-plus mr-1"></i> Add Batch &amp; Qty
-                    </button>
-                </div>
+
 
                 <div class="border-top pt-3 mt-3 text-right">
-                    <button type="button" class="btn btn-primary px-4"><i class="fa fa-save mr-1"></i> Save Log</button>
+                    <button type="submit" class="btn btn-primary px-4" name="sbmt" id="sbmtbtn"><i class="fa fa-save mr-1"></i> Save Log</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-<script>
-    var changeBox = document.getElementById("changeBox");
-    var extraRows = document.getElementById("extraRows");
+<?php
+if (isset($_POST['sbmt'])) {
+    $stdate = date('Y-m-d H:i:s');
 
-    function renumberExtra() {
-        var base = document.querySelectorAll(".ing-table tbody tr").length;
-        var nums = extraRows.querySelectorAll(".sn-num");
-        for (var i = 0; i < nums.length; i++) {
-            nums[i].innerHTML = base + i + 1;
-        }
+    $rawchange = $_POST['raw_change'];
+    $batchcheck = mysqli_query($con, "SELECT * FROM `mixlogsub` WHERE main='$batchid'");
+    $batchnm = mysqli_num_rows($batchcheck);
+    $batchnm1 = "Batch" . $batchnm + 1;
+
+
+    // batch sub table insert 
+    $batch = mysqli_query($con, "INSERT INTO `mixlogsub`(`main`, `sdtime`, `batch`, `add_by`,`prodid`,`btime`,`additonal`) VALUES ('$batchid','$stdate','$batchnm1','$user','$prodid','$batchstime','$rawchange')");
+
+    $balid = mysqli_insert_id($con);
+
+    //ingredient detail add 
+
+    $ingid = $_POST['ingid'];
+
+    foreach ($ingid as $ikey => $ivalue) {
+
+        $ingname = $_POST['ing'][$ikey];
+        $ingqty = $_POST['qty'][$ikey];
+        $ingbatch = $_POST['batch'][$ikey];
+
+
+        $batch1 = mysqli_query($con, "INSERT INTO `mixlogsub1`( `main`, `ingid`, `ingname`, `qty`, `batch`,`type`) VALUES ('$balid','$ivalue','$ingname','$ingqty',' $ingbatch','Main')");
+
+        //daily data update ingredient 
+        $bdaily = mysqli_query($con, "INSERT INTO `mixlg_daily`(`date`, `ingid`, `batch`, `prodid`) VALUES ('$batchdate','$ivalue','$ingbatch','$prodid')");
     }
 
-    function addExtraRow() {
-        var html = '';
-        html += '<div class="dt-row extra-row">';
-        html += '    <div class="dt-cell dt-sn"><span class="sn-num"></span><button type="button" class="remove-extra" title="Remove"><i class="fa fa-times"></i></button></div>';
-        html += '    <div class="dt-cell dt-ing"><input type="text" name="new_ingredient[]" class="form-control" placeholder="Ingredient"></div>';
-        html += '    <div class="dt-cell dt-qty"><input type="number" name="new_qty[]" class="form-control" placeholder="Quantity" step="0.01" min="0"></div>';
-        html += '    <div class="dt-cell dt-batch"><input type="text" name="new_batch[]" class="form-control" placeholder="Enter batch"></div>';
-        html += '</div>';
-        extraRows.insertAdjacentHTML("beforeend", html);
-        renumberExtra();
-    }
+    if ($batch && $batch1 && $bdaily) {
 
-    document.getElementById("chgYes").onchange = function() {
-        changeBox.style.display = "block"; // only the Add button shows
-    };
-
-    document.getElementById("chgNo").onchange = function() {
-        changeBox.style.display = "none";
-        extraRows.innerHTML = ""; // clears added rows so they are not submitted
-    };
-
-    document.getElementById("addExtra").onclick = addExtraRow;
-
-    extraRows.addEventListener("click", function(e) {
-        var btn = e.target.closest(".remove-extra");
-        if (btn) {
-            btn.closest(".extra-row").remove();
-            renumberExtra();
+        if ($rawchange == 'yes') {
+            echo "<script> window.location.href='admin.php?id=mix_logadd2&batch=" . $batchid . "&sub=" . $balid . "';</script>";
+        } else {
+            echo "<script> window.location.href='admin.php?id=mix_log';</script>";
         }
-    });
-</script>
+    }
+}
+
+
+
+
+
+
+?>
